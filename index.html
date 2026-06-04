@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MADE简易能力状态评估量表</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e6ed;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #3498db;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            background-color: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 3px solid #3498db;
+            font-size: 0.95rem;
+        }
+        
+        .scales-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0 20px;
+        }
+        
+        .scales-table th, .scales-table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #e0e6ed;
+        }
+        
+        .scales-table th {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+        
+        .scale-header {
+            background-color: #e3f2fd;
+            font-weight: bold;
+        }
+        
+        .option-row {
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        .option-row:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .option-row.selected {
+            background-color: #e3f2fd;
+            font-weight: 500;
+        }
+        
+        .option-label {
+            display: block;
+        }
+        
+        .calculation-area {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 4px;
+            border-top: 3px solid #3498db;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .score-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        
+        .result-text {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        
+        .max-score {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        
+        .visual-bar {
+            height: 20px;
+            background: #e0e6ed;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: #3498db;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        
+        .bar-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 140px;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        .btn-save {
+            background: #27ae60;
+        }
+        
+        .btn-save:hover {
+            background: #219653;
+        }
+        
+        .history-panel {
+            background: #f8f9fa;
+            border-radius: 4px;
+            padding: 15px;
+            border: 1px solid #e0e6ed;
+            margin-top: 20px;
+        }
+        
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3498db;
+        }
+        
+        .history-title {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        .history-controls {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .history-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .history-btn:hover {
+            background: #2980b9;
+        }
+        
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .history-item {
+            background: white;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #e0e6ed;
+            font-size: 0.9rem;
+        }
+        
+        .history-time {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .history-scores {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .history-score {
+            background: #e3f2fd;
+            padding: 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .history-score span {
+            display: block;
+            font-weight: bold;
+            color: #3498db;
+        }
+        
+        .interpretation {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            border-left: 3px solid #e67e22;
+        }
+        
+        .interpretation h3 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .interpretation p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            padding-top: 15px;
+            border-top: 1px solid #e0e6ed;
+        }
+        
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .scales-table th, .scales-table td {
+                padding: 8px 6px;
+                font-size: 0.9rem;
+            }
+            
+            .score-display {
+                font-size: 2.5rem;
+            }
+            
+            .history-scores {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .scales-table {
+                font-size: 0.85rem;
+            }
+            
+            .history-scores {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MADE简易能力状态评估量表</h1>
+            <div class="subtitle">Mood Anxiety Driving Energy</div>
+            <div class="description">
+                <p>本量表评估四个维度的状态：心境(M)、焦虑(A)、动力(D)和能量(E)。请根据您当前的状态选择最符合的选项。系统会自动计算总分并显示评估结果（满分12分）。所有评估记录将保存在浏览器中，您也可以导出为JSON文件。</p>
+            </div>
+        </header>
+        
+        <table class="scales-table">
+            <thead>
+                <tr>
+                    <th>维度</th>
+                    <th>选项描述</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Mood Scale -->
+                <tr class="scale-header">
+                    <td colspan="2">心境 (M)</td>
+                </tr>
+                <tr class="option-row" data-value="0" data-scale="mood">
+                    <td></td>
+                    <td><span class="option-label">付出很大努力可克服</span></td>
+                </tr>
+                <tr class="option-row" data-value="1" data-scale="mood">
+                    <td></td>
+                    <td><span class="option-label">付出中度努力可克服</span></td>
+                </tr>
+                <tr class="option-row" data-value="2" data-scale="mood">
+                    <td></td>
+                    <td><span class="option-label">影响不大</span></td>
+                </tr>
+                <tr class="option-row" data-value="3" data-scale="mood">
+                    <td></td>
+                    <td><span class="option-label">不错</span></td>
+                </tr>
+                
+                <!-- Anxiety Scale -->
+                <tr class="scale-header">
+                    <td colspan="2">焦虑 (A)</td>
+                </tr>
+                <tr class="option-row" data-value="0" data-scale="anxiety">
+                    <td></td>
+                    <td><span class="option-label">惊恐</span></td>
+                </tr>
+                <tr class="option-row" data-value="1" data-scale="anxiety">
+                    <td></td>
+                    <td><span class="option-label">很焦虑</span></td>
+                </tr>
+                <tr class="option-row" data-value="2" data-scale="anxiety">
+                    <td></td>
+                    <td><span class="option-label">焦虑</span></td>
+                </tr>
+                <tr class="option-row" data-value="3" data-scale="anxiety">
+                    <td></td>
+                    <td><span class="option-label">不错</span></td>
+                </tr>
+                
+                <!-- Driving Scale -->
+                <tr class="scale-header">
+                    <td colspan="2">动力 (D)</td>
+                </tr>
+                <tr class="option-row" data-value="0" data-scale="driving">
+                    <td></td>
+                    <td><span class="option-label">死鱼</span></td>
+                </tr>
+                <tr class="option-row" data-value="1" data-scale="driving">
+                    <td></td>
+                    <td><span class="option-label">需要他人鼓励</span></td>
+                </tr>
+                <tr class="option-row" data-value="2" data-scale="driving">
+                    <td></td>
+                    <td><span class="option-label">有一点动力</span></td>
+                </tr>
+                <tr class="option-row" data-value="3" data-scale="driving">
+                    <td></td>
+                    <td><span class="option-label">不错</span></td>
+                </tr>
+                
+                <!-- Energy Scale -->
+                <tr class="scale-header">
+                    <td colspan="2">能量 (E)</td>
+                </tr>
+                <tr class="option-row" data-value="0" data-scale="energy">
+                    <td></td>
+                    <td><span class="option-label">抗拒做事</span></td>
+                </tr>
+                <tr class="option-row" data-value="1" data-scale="energy">
+                    <td></td>
+                    <td><span class="option-label">能做琐事</span></td>
+                </tr>
+                <tr class="option-row" data-value="2" data-scale="energy">
+                    <td></td>
+                    <td><span class="option-label">能做目标导向的事</span></td>
+                </tr>
+                <tr class="option-row" data-value="3" data-scale="energy">
+                    <td></td>
+                    <td><span class="option-label">能读书</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="calculation-area">
+            <div class="score-display" id="total-score">?</div>
+            <div class="max-score">满分：12分</div>
+            
+            <div class="result-text" id="result-text">
+                请完成所有选项查看结果
+            </div>
+            
+            <div class="visual-bar">
+                <div class="progress" id="progress-bar" style="width: 0%"></div>
+            </div>
+            <div class="bar-labels">
+                <span>状态不佳</span>
+                <span>普通状态</span>
+                <span>状态良好</span>
+            </div>
+            
+            <div class="btn-group">
+                <button class="btn btn-save" id="save-btn">
+                    保存记录
+                </button>
+            </div>
+        </div>
+        
+        <div class="history-panel">
+            <div class="history-header">
+                <div class="history-title">
+                    评估记录
+                </div>
+                <div class="history-controls">
+                    <button class="history-btn" id="export-btn">
+                        导出
+                    </button>
+                    <button class="history-btn" id="clear-btn">
+                        清空
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-list" id="history-list">
+                <div class="history-empty" id="history-empty">
+                    <p style="text-align: center; padding: 20px; color: #7f8c8d; font-size: 0.95rem;">
+                        暂无评估记录
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="interpretation">
+            <h3>评估结果说明</h3>
+            <p><strong>9-12分</strong>：能力状态良好，相当于普通人的75%-100%状态水平</p>
+            <p><strong>6-8分</strong>：能力状态中等，相当于普通人的50%-75%状态水平</p>
+            <p><strong>3-5分</strong>：能力状态欠佳，相当于普通人的25%-50%状态水平</p>
+            <p><strong>0-2分</strong>：能力状态严重不足，相当于普通人的0%-25%状态水平，建议寻求专业帮助</p>
+            <p>注：本量表为简易自评工具，不能替代专业医学诊断。如有持续困扰，请咨询专业医疗人员。</p>
+        </div>
+        
+        <footer>
+            <p>© 2023 MADE简易能力状态评估量表 | 数据存储在您的浏览器中</p>
+        </footer>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const MAX_RECORDS = 200;
+            let records = JSON.parse(localStorage.getItem('madeRecords')) || [];
+            let currentScores = { mood: null, anxiety: null, driving: null, energy: null };
+            
+            // 初始化显示历史记录
+            renderHistory();
+            
+            // 为选项添加点击事件
+            const options = document.querySelectorAll('.option-row');
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const scale = this.getAttribute('data-scale');
+                    const value = parseInt(this.getAttribute('data-value'));
+                    
+                    // 更新当前分数
+                    currentScores[scale] = value;
+                    
+                    // 更新UI
+                    updateOptionSelection(this, scale);
+                    
+                    // 尝试计算得分
+                    tryCalculateScore();
+                });
+            });
+            
+            // 保存按钮事件
+            document.getElementById('save-btn').addEventListener('click', saveRecord);
+            
+            // 导出按钮事件
+            document.getElementById('export-btn').addEventListener('click', exportRecords);
+            
+            // 清空按钮事件
+            document.getElementById('clear-btn').addEventListener('click', clearRecords);
+            
+            // 更新选项选中状态
+            function updateOptionSelection(selectedOption, scale) {
+                // 移除同一量表内其他选项的选中状态
+                const optionsInScale = document.querySelectorAll(`.option-row[data-scale="${scale}"]`);
+                optionsInScale.forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // 添加当前选中状态
+                selectedOption.classList.add('selected');
+            }
+            
+            // 尝试计算得分
+            function tryCalculateScore() {
+                // 检查是否所有维度都已选择
+                const allSelected = Object.values(currentScores).every(score => score !== null);
+                
+                if (allSelected) {
+                    calculateScore();
+                } else {
+                    // 如果有未选择的维度，显示问号
+                    document.getElementById('total-score').textContent = '?';
+                    document.getElementById('result-text').textContent = '请完成所有选项查看结果';
+                    document.getElementById('progress-bar').style.width = '0%';
+                }
+            }
+            
+            // 计算得分
+            function calculateScore() {
+                const moodValue = currentScores.mood;
+                const anxietyValue = currentScores.anxiety;
+                const drivingValue = currentScores.driving;
+                const energyValue = currentScores.energy;
+                
+                const totalScore = moodValue + anxietyValue + drivingValue + energyValue;
+                
+                // 更新总分显示
+                document.getElementById('total-score').textContent = totalScore;
+                
+                // 更新进度条
+                const progressPercentage = (totalScore / 12) * 100;
+                document.getElementById('progress-bar').style.width = `${progressPercentage}%`;
+                
+                // 更新结果文本
+                document.getElementById('result-text').innerHTML = 
+                    `能力状态相当于 <span style="color:#e74c3c;font-weight:bold;">${totalScore}/12</span> 个普通人`;
+            }
+            
+            // 保存记录
+            function saveRecord() {
+                // 确保所有维度都已选择
+                const allSelected = Object.values(currentScores).every(score => score !== null);
+                if (!allSelected) {
+                    alert('请完成所有维度的评估后再保存！');
+                    return;
+                }
+                
+                const totalScore = currentScores.mood + currentScores.anxiety + 
+                                 currentScores.driving + currentScores.energy;
+                
+                if (totalScore === 0) {
+                    if (!confirm('您的得分为0，确定要保存吗？')) {
+                        return;
+                    }
+                }
+                
+                const now = new Date();
+                const record = {
+                    time: now.toLocaleString(),
+                    timestamp: now.getTime(),
+                    score: {
+                        mood: currentScores.mood,
+                        anxiety: currentScores.anxiety,
+                        driving: currentScores.driving,
+                        energy: currentScores.energy
+                    },
+                    totalScore: totalScore  // 添加总分字段
+                };
+                
+                // 添加到记录数组开头
+                records.unshift(record);
+                
+                // 限制记录数量
+                if (records.length > MAX_RECORDS) {
+                    records = records.slice(0, MAX_RECORDS);
+                }
+                
+                // 保存到localStorage
+                localStorage.setItem('madeRecords', JSON.stringify(records));
+                
+                // 重新渲染历史记录
+                renderHistory();
+                
+                // 显示保存成功消息
+                alert(`记录已保存！\n时间: ${record.time}\n总分: ${totalScore}/12`);
+            }
+            
+            // 渲染历史记录
+            function renderHistory() {
+                const historyList = document.getElementById('history-list');
+                
+                if (records.length === 0) {
+                    historyList.innerHTML = '<div id="history-empty"><p style="text-align: center; padding: 20px; color: #7f8c8d; font-size: 0.95rem;">暂无评估记录</p></div>';
+                    return;
+                }
+                
+                historyList.innerHTML = '';
+                
+                records.forEach(record => {
+                    const total = record.totalScore;
+                    
+                    const item = document.createElement('div');
+                    item.className = 'history-item';
+                    item.innerHTML = `
+                        <div class="history-time">
+                            时间: ${record.time}
+                        </div>
+                        <div class="history-scores">
+                            <div class="history-score">
+                                M <span>${record.score.mood}</span>
+                            </div>
+                            <div class="history-score">
+                                A <span>${record.score.anxiety}</span>
+                            </div>
+                            <div class="history-score">
+                                D <span>${record.score.driving}</span>
+                            </div>
+                            <div class="history-score">
+                                E <span>${record.score.energy}</span>
+                            </div>
+                            <div class="history-score">
+                                总分 <span>${total}</span>
+                            </div>
+                        </div>
+                    `;
+                    historyList.appendChild(item);
+                });
+            }
+            
+            // 导出记录为JSON文件
+            function exportRecords() {
+                if (records.length === 0) {
+                    alert('没有可导出的记录！');
+                    return;
+                }
+                
+                // 创建数据Blob
+                const dataStr = JSON.stringify(records, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                // 创建下载链接
+                const downloadLink = document.createElement('a');
+                downloadLink.download = `MADE评估记录_${new Date().toLocaleDateString().replace(/\//g, '-')}.json`;
+                downloadLink.href = URL.createObjectURL(dataBlob);
+                downloadLink.style.display = 'none';
+                
+                // 添加到文档并触发下载
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+            }
+            
+            // 清空记录
+            function clearRecords() {
+                if (records.length === 0) {
+                    return;
+                }
+                
+                if (confirm('确定要清空所有评估记录吗？此操作不可撤销。')) {
+                    records = [];
+                    localStorage.removeItem('madeRecords');
+                    renderHistory();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
